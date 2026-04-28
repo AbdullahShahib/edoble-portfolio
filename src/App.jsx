@@ -1,4 +1,6 @@
 import { useState, useEffect, useRef } from "react";
+import edobleWordmark from "./assets/edoble_logo.svg";
+import edobleMark from "./assets/EDOBLE2.svg";
 
 /* ─── CUSTOM STYLES INJECTED ─── */
 const GlobalStyles = () => (
@@ -361,17 +363,10 @@ const Nav = ({ menuOpen, setMenuOpen }) => (
       backdropFilter: menuOpen ? "blur(20px)" : "none",
     }}
   >
-    <span
-      className="font-display"
-      style={{
-        fontSize: "clamp(1rem,2.5vw,1.3rem)",
-        fontWeight: 800,
-        letterSpacing: "0.08em",
-        color: "#fff",
-      }}
-    >
-      MAHESH
-    </span>
+    <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+      <img src={edobleMark} alt="Edoble logo" style={{ width: 28, height: 28, objectFit: "contain" }} />
+      <img src={edobleWordmark} alt="Edoble" style={{ height: 22, width: "auto", objectFit: "contain" }} />
+    </div>
     <button
       onClick={() => setMenuOpen(!menuOpen)}
       style={{
@@ -493,8 +488,9 @@ const Hero = () => (
     <HeroCanvas />
     <div style={{ position: "relative", zIndex: 2 }}>
       <div className="reveal" style={{ marginBottom: "clamp(0.5rem,2vh,1rem)" }}>
+        <img src={edobleWordmark} alt="Edoble" style={{ height: 26, width: "auto", marginBottom: 14, opacity: 0.9 }} />
         <span className="section-label" style={{ color: "#00BCD4", fontWeight: 500 }}>
-          ◈ Full Stack Developer & Designer
+          ◈ Tech Agency for Design, Apps, Websites & Services
         </span>
       </div>
       <h1 className="hero-title reveal reveal-delay-1" style={{ color: "#fff", maxWidth: "95vw" }}>
@@ -511,8 +507,8 @@ const Hero = () => (
           lineHeight: 1.65,
         }}
       >
-        Crafting digital experiences where creative intuition meets engineering precision. Available for
-        freelance projects worldwide.
+        EDOBLE designs brands, builds apps, crafts high-performance websites, and delivers reliable
+        digital services for growing businesses.
       </p>
       <div
         className="reveal reveal-delay-3"
@@ -564,7 +560,7 @@ const Hero = () => (
           onMouseEnter={(e) => (e.currentTarget.style.borderColor = "#00BCD4")}
           onMouseLeave={(e) => (e.currentTarget.style.borderColor = "rgba(255,255,255,0.2)")}
         >
-          HIRE ME
+          START A PROJECT
         </a>
       </div>
     </div>
@@ -631,8 +627,8 @@ const About = () => (
               maxWidth: 320,
             }}
           >
-            A builder at heart, obsessed with the intersection of aesthetics and engineering. Based
-            remotely, working globally.
+            EDOBLE is a product-minded tech agency that blends strategy, design, and engineering to ship
+            digital solutions faster and smarter.
           </p>
           <div
             style={{
@@ -665,22 +661,22 @@ const About = () => (
         {[
           {
             num: "01",
-            label: "EDUCATION",
-            items: ["B.Tech Computer Science — 2024", "Specialization: Full Stack & AI", "GPA: 9.1 / 10.0"],
+            label: "AGENCY PROFILE",
+            items: ["Design + Engineering Team", "Remote-first, Global Delivery", "Product, Web & App Specialists"],
           },
           {
             num: "02",
             label: "EXPERIENCE",
             items: [
-              "Freelance Dev & Designer — 2023–Present",
-              "Startup Consultant — AgencyFlow",
-              "10+ Client Projects Delivered",
+              "Multi-industry Client Engagements",
+              "Startup-to-Scaleup Product Builds",
+              "Rapid MVP to Production Launches",
             ],
           },
           {
             num: "03",
-            label: "FOCUS",
-            items: ["Web Design & Development", "Brand Identity Systems", "SaaS Product Development"],
+            label: "CORE SERVICES",
+            items: ["UI/UX & Brand Design", "Websites & Web Applications", "App Development & Ongoing Services"],
           },
         ].map((item, i) => (
           <div
@@ -757,30 +753,30 @@ const Projects = () => {
   const projects = [
     {
       num: "001",
-      title: "AgencyFlow Platform",
+      title: "Conversion-Focused Agency Website",
       tags: ["Node.js", "React", "MongoDB", "REST API"],
-      desc: "End-to-end agency automation platform with lead management, email/WhatsApp outreach pipelines, and Google Sheets sync.",
+      desc: "Complete website redesign and build with CRM integrations, analytics, and lead-capture flows optimized for conversion.",
       color: "#00BCD4",
     },
     {
       num: "002",
-      title: "Lead Finder Engine",
+      title: "Cross-Platform Client App",
       tags: ["Google Places API", "React", "XLSX Export"],
-      desc: "Browser-based business intelligence tool scoring local leads by opportunity potential with smart filtering and bulk export.",
+      desc: "Custom business app with dashboard workflows, role-based access, and API-powered automation for daily operations.",
       color: "#FF6B6B",
     },
     {
       num: "003",
-      title: "Brand Identity Suite",
+      title: "Brand & Product Design System",
       tags: ["Figma", "SVG Animation", "CSS"],
-      desc: "Complete visual identity systems for 5+ startups including logo systems, color tokens, and motion guidelines.",
+      desc: "Unified design language including UI kit, brand assets, and reusable components for product and marketing teams.",
       color: "#F6C523",
     },
     {
       num: "004",
-      title: "SaaS Landing Pages",
+      title: "Managed Growth Services",
       tags: ["Next.js", "Tailwind", "Framer Motion"],
-      desc: "High-converting product pages with scroll animations, interactive demos, and A/B tested conversion flows.",
+      desc: "Long-term design and development support covering performance, feature delivery, and continuous website improvements.",
       color: "#4A90E2",
     },
   ];
@@ -979,28 +975,28 @@ const Process = () => {
         </div>
         <div>
           <p className="section-label reveal" style={{ color: "#64748B", marginBottom: "clamp(1.5rem,4vh,3rem)" }}>
-            HOW I WORK
+            HOW EDOBLE WORKS
           </p>
           {[
             {
               n: "01",
               t: "DISCOVER",
-              d: "Deep dive into your goals, users, and competitive landscape to find the real opportunity.",
+              d: "We align on business goals, users, and constraints to define a clear delivery roadmap.",
             },
             {
               n: "02",
               t: "DESIGN",
-              d: "Craft pixel-perfect interfaces grounded in psychology and conversion principles.",
+              d: "Our team designs intuitive journeys, scalable systems, and conversion-ready interfaces.",
             },
             {
               n: "03",
               t: "BUILD",
-              d: "Write clean, performant code with modern frameworks and future-proof architecture.",
+              d: "We build robust apps and websites with modern architecture, testing, and performance in mind.",
             },
             {
               n: "04",
               t: "DELIVER",
-              d: "Launch with monitoring, analytics, and a handoff kit for your team.",
+              d: "EDOBLE launches, monitors, and supports your product with ongoing improvements and services.",
             },
           ].map((s, i) => (
             <div
@@ -1082,7 +1078,7 @@ const Skills = () => {
             letterSpacing: "-0.02em",
           }}
         >
-          What I Work With
+          What EDOBLE Delivers With
         </h2>
         {rows.map((row, i) => (
           <div
@@ -1149,7 +1145,7 @@ const Stats = () => {
   const ref = useRef(null);
   const [counts, setCounts] = useState([0, 0, 0, 0]);
   const targets = [9, 1, 6, 50];
-  const labels = ["Projects\nCompleted", "Years\nExperience", "Engineering\nMonths", "Client\nSatisfaction %"];
+  const labels = ["Projects\nDelivered", "Service\nLines", "Design+Build\nCapability", "Client\nSatisfaction %"];
   const suffixes = ["+", "+", "+", "%"];
   const accents = ["#FF6B6B", "#00BCD4", "#F6C523", "#4A90E2"];
 
@@ -1244,7 +1240,7 @@ const Contact = () => (
       <p className="section-label reveal" style={{ color: "#64748B", marginBottom: "clamp(1.5rem,4vh,3rem)" }}>
         GET IN TOUCH
       </p>
-      <a href="mailto:mahesh@example.com" className="reveal">
+      <a href="mailto:hello@edoble.com" className="reveal">
         <h2
           className="font-display cta-arrow"
           style={{
@@ -1258,7 +1254,7 @@ const Contact = () => (
             cursor: "none",
           }}
         >
-          CONTACT ME →
+          TALK TO EDOBLE →
         </h2>
       </a>
       <div
@@ -1277,10 +1273,10 @@ const Contact = () => (
             EMAIL
           </p>
           <a
-            href="mailto:mahesh@example.com"
+            href="mailto:hello@edoble.com"
             style={{ color: "#1E232A", textDecoration: "none", fontSize: "clamp(0.85rem,1.8vw,1rem)", fontWeight: 500 }}
           >
-            mahesh@example.com
+            hello@edoble.com
           </a>
         </div>
         <div>
@@ -1288,7 +1284,7 @@ const Contact = () => (
             AVAILABILITY
           </p>
           <p style={{ color: "#1E232A", fontSize: "clamp(0.85rem,1.8vw,1rem)", fontWeight: 500 }}>
-            Open to Projects
+            Designing, Building & Supporting
           </p>
         </div>
         <div>
@@ -1310,7 +1306,7 @@ const Contact = () => (
         </div>
         <div style={{ display: "flex", alignItems: "center" }}>
           <a
-            href="mailto:mahesh@example.com"
+            href="mailto:hello@edoble.com"
             style={{
               padding: "clamp(10px,1.5vw,14px) clamp(20px,3vw,32px)",
               background: "#0F1761",
@@ -1331,17 +1327,8 @@ const Contact = () => (
       </div>
     </div>
     <div style={{ marginTop: "clamp(3rem,6vh,5rem)", overflow: "hidden", paddingBottom: 0 }}>
-      <div
-        className="big-name"
-        style={{
-          color: "#1E232A",
-          whiteSpace: "nowrap",
-          opacity: 0.06,
-          transform: "translateY(10%)",
-          userSelect: "none",
-        }}
-      >
-        MAHESH
+      <div style={{ opacity: 0.12, transform: "translateY(10%)", userSelect: "none", textAlign: "center" }}>
+        <img src={edobleWordmark} alt="Edoble" style={{ width: "min(80vw, 980px)", height: "auto" }} />
       </div>
     </div>
     <div
@@ -1358,7 +1345,7 @@ const Contact = () => (
       }}
     >
       <span style={{ color: "#64748B", fontSize: "clamp(0.7rem,1.5vw,0.8rem)" }}>
-        © 2024 Mahesh. All rights reserved.
+        © 2026 EDOBLE. All rights reserved.
       </span>
       <span style={{ color: "#64748B", fontSize: "clamp(0.7rem,1.5vw,0.8rem)" }}>
         Built with React · Designed with ♥
